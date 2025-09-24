@@ -13,7 +13,10 @@ export default function Footer({ refTag }) {
     setLoading(true);
     setTimeout(() => {
       window.location.href = "https://sosc.org.in";
-    }, 2500); // show loader for 2.5s
+      setTimeout(() => {
+        setLoading(false);
+      }, 1000);
+    }, 2500);
   };
 
   return (
@@ -62,7 +65,9 @@ export default function Footer({ refTag }) {
 
             {/* Email */}
             <div>
-              <h1 className="pb-2 text-lg font-bold md:text-xl">OR WRITE TO US</h1>
+              <h1 className="pb-2 text-lg font-bold md:text-xl">
+                OR WRITE TO US
+              </h1>
               <a
                 href="mailto:synergia@sahyadri.edu.in"
                 className="text-base font-semibold underline transition-colors hover:text-gray-300"
