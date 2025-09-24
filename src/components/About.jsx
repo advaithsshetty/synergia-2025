@@ -1,17 +1,34 @@
+import { useState } from "react";
 import Title from "./Title";
 import Banner from "../assets/banner.jpg";
 import { motion } from "framer-motion";
+import BannerVideo from "../assets/Synergia2024AfterMovie.mp4";
 
 export default function About() {
+  const [hovered, setHovered] = useState(false);
   return (
     <motion.div className="relative pt-28">
       <Title title={"About"} />
       <div className="md:grid md:grid-cols-2 md:grid-rows-1 flex flex-col overflow-hidden gap-10 pb-60">
-        <div>
+        <div
+          className="relative w-full h-80 rounded-xl overflow-hidden"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
+          {hovered && (
+            <video
+              src={BannerVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          )}
           <img
             src={Banner}
             alt="Banner"
-            className="rounded-xl w-full h-full object-cover"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="flex flex-col justify-between py-4 px-4">
