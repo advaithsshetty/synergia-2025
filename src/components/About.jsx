@@ -1,36 +1,69 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Title from "./Title";
 import Banner from "../assets/banner.jpg";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import BannerVideo from "../assets/Synergia2024AfterMovie.mp4";
 
 export default function About() {
   const [hovered, setHovered] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+      setIsTouch(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (hovered) {
+      setLoadVideo(true);
+    }
+  }, [hovered]);
+
+  const videoVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.5 } },
+  };
+
   return (
     <motion.div className="relative pt-28">
       <Title title={"About"} />
       <div className="md:grid md:grid-cols-2 md:grid-rows-1 flex flex-col overflow-hidden gap-10 pb-60">
         <div
-          className="relative w-full h-80 rounded-xl overflow-hidden"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+          className="relative w-full h-80 rounded-xl overflow-hidden cursor-pointer"
+          onMouseEnter={() => !isTouch && setHovered(true)}
+          onMouseLeave={() => !isTouch && setHovered(false)}
+          onClick={() => isTouch && setHovered((prev) => !prev)}
         >
-          {hovered && (
-            <video
-              src={BannerVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          )}
+          {/* Always show the image */}
           <img
             src={Banner}
             alt="Banner"
             className="w-full h-full object-cover"
+            draggable={false}
           />
+
+          <AnimatePresence>
+            {hovered && loadVideo && (
+              <motion.video
+                key="video"
+                src={BannerVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none" // important: don't preload until needed
+                className="absolute inset-0 w-full h-full object-cover"
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                variants={videoVariants}
+              />
+            )}
+          </AnimatePresence>
         </div>
+
         <div className="flex flex-col justify-between py-4 px-4">
           <h1 className="text-4xl pb-4 ">Empowering All-Round Excellence</h1>
           <p className="text-lg pb-4 text-justify text-zinc-300">
