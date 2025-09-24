@@ -39,9 +39,9 @@ export default function Events({ refTag }) {
       gradientColors: ["#833ab4", "#fd1d1d", "#fcb045"],
       Logo: SRCLogo,
       Blob: SRCBlob,
-      heading: "Build. Innovate. Compete.",
+      heading: ["Build.","Innovate."," Compete."],
       description: "Where innovation meets automation",
-      link: null,
+      link: "https://src.sahyadri.edu.in",
       reverse: false,
     },
     {
@@ -51,7 +51,7 @@ export default function Events({ refTag }) {
       Blob: AerophiliaBlob,
       heading: "The sky is not the limit.",
       description: "Celebrating aviation innovation and drone technology.",
-      link: "https://aerophilia.in",
+      link: "https://aerophilia.space",
       reverse: true,
     },
   ];
